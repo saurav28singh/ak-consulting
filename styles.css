@@ -1108,6 +1108,11 @@ h1, h2, h3, h4, h5, h6 {
   gap: 1rem;
   border-right: 1px solid rgba(255, 255, 255, 0.08);
   padding-right: 1.25rem;
+  transition: transform 0.25s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
 }
 
 .stat-card:last-child {
@@ -1121,21 +1126,27 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .stat-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 6px;
-  background-color: rgba(208, 19, 19, 0.12);
-  border: 1px solid rgba(208, 19, 19, 0.22);
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background-color: rgba(208, 19, 19, 0.14);
+  border: 1px solid rgba(208, 19, 19, 0.28);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
+  font-size: 1.125rem;
   color: #ef4444;
   flex-shrink: 0;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.stat-card:hover .stat-icon {
+  background-color: var(--primary);
+  color: #ffffff;
 }
 
 .stat-value {
-  font-size: 1.5rem;
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
   font-weight: 700;
   color: #ffffff;
   line-height: 1.15;
@@ -1144,22 +1155,23 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .stat-legacy .stat-value {
-  font-size: 1.05rem;
-  letter-spacing: 0.5px;
+  font-size: clamp(0.94rem, 1.25vw, 1.08rem);
+  letter-spacing: 0.4px;
+  white-space: nowrap;
 }
 
 .stat-label {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: #94a3b8;
   line-height: 1.35;
 }
 
 /* ==========================================================================
-   SECTORS SECTION — ARCHITECTURAL PORTFOLIO & INTEGRATED CRANE ASSEMBLY
+   AREAS OF EXPERTISE / DIVERSE ENGINEERING SECTORS
    ========================================================================== */
 .sectors-section {
   position: relative;
-  padding: 4rem 0 5.75rem;
+  padding: clamp(4.25rem, 6vw, 5.25rem) 0 clamp(4.5rem, 6vw, 5.75rem);
   background: linear-gradient(180deg, #f8f7f3 0%, #f4f2ec 100%);
   border-top: 1px solid #e7e5df;
   overflow: hidden;
@@ -1201,14 +1213,13 @@ h1, h2, h3, h4, h5, h6 {
   z-index: 3;
 }
 
-/* Editorial Header Left-Aligned so Right & Upper Sky Showcase the Giant Tower Crane */
+/* Asymmetric Editorial Header with Clear Architectural Sky Bay Above Cards for Permanent Tower Crane */
 .sectors-header {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  max-width: 560px;
-  gap: 0.75rem;
-  margin-bottom: 6.75rem;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: end;
+  gap: 2rem;
+  margin-bottom: 8.5rem;
   padding-bottom: 1.35rem;
   border-bottom: 1px solid #e2e0d8;
 }
@@ -1237,53 +1248,55 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.95rem;
   line-height: 1.6;
   color: #475569;
-  max-width: 52ch;
+  max-width: 48ch;
   margin: 0;
+  justify-self: end;
 }
 
-/* 4-Column Wide Desktop Architectural Portfolio Grid -> 2-Col Tablet -> 1-Col Mobile */
+/* 3-Column Uniform Vertical Portfolio Grid (3 cards/row Desktop -> 2 Tablet -> 1 Mobile) */
 .sectors-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.45rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
   position: relative;
 }
 
 .sector-card {
   background: #ffffff;
   border: 1px solid #e5e4de;
-  border-radius: 6px;
+  border-radius: 8px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   position: relative;
+  height: 100%;
   box-shadow:
     0 1px 2px rgba(11, 22, 44, 0.04),
     0 8px 20px -12px rgba(11, 22, 44, 0.08);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.25s ease;
 }
 
-.sector-card:last-child {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: 1fr 1.45fr;
-}
-
-.sector-card:last-child .sector-media {
-  aspect-ratio: auto;
-  min-height: 230px;
-  height: 100%;
-}
-
-.sector-card:last-child .sector-body {
-  justify-content: center;
-  padding: 2rem 2.25rem;
+.sector-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
 }
 
 .sector-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 18px 34px -14px rgba(11, 22, 44, 0.15);
-  border-color: #cbd5e1;
+  border-color: rgba(208, 19, 19, 0.28);
+}
+
+.sector-card:hover::after {
+  transform: scaleX(1);
 }
 
 /* Pending Footprint State During Smooth Crane Assembly */
@@ -1985,41 +1998,16 @@ h1, h2, h3, h4, h5, h6 {
   background-color: var(--bg-alt);
 }
 
-.project-filters {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: 3rem;
-}
-
-.filter-btn {
-  background-color: #ffffff;
-  color: var(--secondary);
-  border: 1px solid var(--border-light);
-  padding: 0.65rem 1.5rem;
-  border-radius: var(--radius-full);
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.filter-btn:hover, .filter-btn.active {
-  background-color: var(--primary);
-  color: #ffffff;
-  border-color: var(--primary);
-  box-shadow: 0 4px 12px rgba(208, 19, 19, 0.25);
-}
-
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 2rem;
 }
 
 .project-card {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
   position: relative;
   background-color: #ffffff;
   border-radius: var(--radius-md);
@@ -2030,6 +2018,11 @@ h1, h2, h3, h4, h5, h6 {
   perspective: 1000px;
   will-change: transform, box-shadow;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.project-card:nth-child(4),
+.project-card:nth-child(5) {
+  grid-column: span 3;
 }
 
 .project-card:hover {
@@ -2128,6 +2121,9 @@ h1, h2, h3, h4, h5, h6 {
 
 .project-info {
   padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .project-loc {
@@ -2151,10 +2147,16 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--text-muted);
   line-height: 1.6;
   margin-bottom: 1.25rem;
+  flex: 1;
+}
+
+.project-info .btn {
+  width: fit-content;
+  margin-top: auto;
 }
 
 /* ==========================================================================
-   PAN-INDIA PRESENCE (INTERACTIVE MAP)
+   DELHI NCR PRESENCE (INTERACTIVE MAP)
    ========================================================================== */
 .presence-section {
   padding: 6.5rem 0;
@@ -2163,8 +2165,8 @@ h1, h2, h3, h4, h5, h6 {
 
 .presence-layout {
   display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  gap: 2.5rem;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2.25rem;
   align-items: stretch;
 }
 
@@ -2187,6 +2189,7 @@ h1, h2, h3, h4, h5, h6 {
   position: absolute;
   bottom: 1rem;
   left: 1rem;
+  max-width: calc(100% - 2rem);
   z-index: 500;
   background-color: rgba(11, 22, 44, 0.9);
   color: #ffffff;
@@ -2206,62 +2209,128 @@ h1, h2, h3, h4, h5, h6 {
 
 .states-list-wrap {
   background-color: var(--bg-alt);
-  padding: 2rem;
+  padding: 1.75rem;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-light);
   display: flex;
   flex-direction: column;
 }
 
-.states-header {
-  font-size: 1.25rem;
-  color: var(--secondary);
-  margin-bottom: 1.25rem;
+.states-header-row {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.states-header {
+  font-size: 1.08rem;
+  color: var(--secondary);
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  line-height: 1.3;
 }
 
 .states-header i {
   color: var(--primary);
 }
 
+.map-reset-btn {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  color: var(--secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.map-reset-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
 .states-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
-  overflow-y: auto;
-  max-height: 440px;
-  padding-right: 0.5rem;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
 }
 
 .state-chip {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
   background-color: #ffffff;
   border: 1px solid var(--border-light);
   border-radius: var(--radius-sm);
-  padding: 0.75rem 1rem;
+  padding: 0.72rem 1rem;
   cursor: pointer;
   transition: var(--transition);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
+  box-shadow: 0 2px 6px rgba(11, 22, 44, 0.03);
 }
 
-.state-chip:hover, .state-chip.active {
+.state-chip-content {
+  min-width: 0;
+}
+
+.state-chip:hover,
+.state-chip.active {
   background-color: var(--primary);
   color: #ffffff;
   border-color: var(--primary);
   transform: translateX(4px);
+  box-shadow: 0 8px 20px rgba(208, 19, 19, 0.18);
 }
 
 .state-chip-name {
-  font-size: 0.85rem;
-  font-weight: 600;
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--secondary);
+  line-height: 1.3;
+  margin-bottom: 0.15rem;
+}
+
+.state-chip-desc {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.state-chip:hover .state-chip-name,
+.state-chip.active .state-chip-name {
+  color: #ffffff;
+}
+
+.state-chip:hover .state-chip-desc,
+.state-chip.active .state-chip-desc {
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .state-chip-icon {
-  font-size: 0.75rem;
-  opacity: 0.6;
+  font-size: 0.8rem;
+  color: var(--primary);
+  opacity: 0.75;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.state-chip:hover .state-chip-icon,
+.state-chip.active .state-chip-icon {
+  color: #ffffff;
+  opacity: 1;
 }
 
 /* Leaflet Custom Marker & Popup */
@@ -3290,31 +3359,37 @@ label {
   }
 }
 
-/* Portfolio 2-Column Tablet Transition (<= 1199px) */
+/* Portfolio 2-Column Tablet Transition (768px - 1199px) */
 @media (max-width: 1199px) {
   .sectors-header {
-    max-width: 470px;
-    gap: 0.7rem;
-    margin-bottom: 5.25rem;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-bottom: 7.25rem;
     padding-bottom: 1.15rem;
+  }
+  .sectors-lead {
+    justify-self: start;
+    max-width: 62ch;
   }
   .sectors-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.35rem;
   }
-  .sector-card:last-child {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 1.05fr 1fr;
+}
+
+/* Mobile 1-Column Vertical Card Stack (<= 767px) */
+@media (max-width: 767px) {
+  .sectors-header {
+    max-width: 100%;
+    margin-bottom: 5.85rem;
+    padding-bottom: 1rem;
   }
-  .sector-card:last-child .sector-media {
-    aspect-ratio: auto;
-    min-height: 220px;
-    height: 100%;
+  .sectors-grid {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
   }
-  .sector-card:last-child .sector-body {
-    justify-content: center;
-    padding: 1.65rem 1.75rem;
+  .sector-body {
+    padding: 1.25rem 1.35rem 1.35rem;
   }
 }
 
@@ -3347,6 +3422,14 @@ label {
   .projects-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+  .project-card,
+  .project-card:nth-child(4),
+  .project-card:nth-child(5) {
+    grid-column: span 1;
+  }
+  .project-card:last-child {
+    grid-column: 1 / -1;
+  }
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 2.5rem;
@@ -3375,6 +3458,9 @@ label {
   .about-grid, .cfo-grid, .sustainability-grid, .presence-layout, .contact-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+  .states-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
   .cfo-portrait-wrap {
     max-width: 260px;
@@ -3447,13 +3533,26 @@ label {
   .projects-grid {
     grid-template-columns: 1fr;
   }
+  .project-card,
+  .project-card:nth-child(4),
+  .project-card:nth-child(5),
+  .project-card:last-child {
+    grid-column: span 1;
+  }
   .project-modal-grid {
     grid-template-columns: 1fr;
     gap: 1.35rem;
   }
   .map-container-wrap,
   .leaflet-map-box {
-    min-height: 340px;
+    min-height: 360px;
+  }
+  .map-controls-hint {
+    bottom: 0.65rem;
+    left: 0.65rem;
+    max-width: calc(100% - 1.3rem);
+    padding: 0.4rem 0.8rem;
+    font-size: 0.7rem;
   }
   .states-grid {
     grid-template-columns: 1fr;
@@ -3528,29 +3627,6 @@ label {
     margin-top: 1rem;
     padding: 0.85rem 1rem;
     text-align: left;
-  }
-  .sectors-header {
-    max-width: 100%;
-    margin-bottom: 6.25rem;
-    padding-bottom: 1rem;
-  }
-  .sectors-grid {
-    grid-template-columns: 1fr;
-    gap: 1.15rem;
-  }
-  .sector-card,
-  .sector-card:last-child {
-    grid-column: span 1;
-    display: flex;
-    flex-direction: column;
-  }
-  .sector-card:last-child .sector-media {
-    aspect-ratio: 16 / 10;
-    min-height: 0;
-    height: auto;
-  }
-  .sector-card:last-child .sector-body {
-    padding: 1.25rem 1.35rem 1.35rem;
   }
 }
 
@@ -3661,8 +3737,11 @@ label {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal-on-scroll {
+  .reveal-on-scroll,
+  .sector-card.crane-pending .sector-media,
+  .sector-card.crane-pending .sector-body {
     opacity: 1 !important;
+    visibility: visible !important;
     transform: none !important;
     transition: none !important;
   }

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="M3M Solitude — Architectural Concept Placeholder">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0d1a33"/><stop offset="100%" stop-color="#1a2f57"/></linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky2)"/>
+  <g stroke="#2a436e" stroke-width="1" opacity="0.4">
+    <path d="M0 120 H800 M0 240 H800 M0 360 H800"/>
+    <path d="M200 0 V500 M400 0 V500 M600 0 V500"/>
+  </g>
+  <rect x="0" y="385" width="800" height="115" fill="#071022"/>
+  <rect x="145" y="180" width="160" height="205" fill="#182b4d" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="305" y="135" width="190" height="250" fill="#213863" stroke="#e2e8f0" stroke-width="1.6"/>
+  <rect x="495" y="180" width="160" height="205" fill="#182b4d" stroke="#cbd5e1" stroke-width="1.4"/>
+  <path d="M165 225 H285 M165 275 H285 M165 325 H285 M325 180 H475 M325 230 H475 M325 280 H475 M325 330 H475 M515 225 H635 M515 275 H635 M515 325 H635" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="305" y="135" width="190" height="4" fill="#d01313"/>
+  <text x="40" y="46" fill="#94a3b8" font-family="Montserrat,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2.5">SECTOR 89 • ARCHITECTURAL CONCEPT PLACEHOLDER</text>
+  <text x="40" y="74" fill="#ffffff" font-family="Montserrat,Arial,sans-serif" font-size="22" font-weight="700">M3M Solitude</text>
+  <text x="760" y="468" text-anchor="end" fill="#64748b" font-family="Montserrat,Arial,sans-serif" font-size="11" letter-spacing="1.5">AK CONSULTING</text>
+</svg>

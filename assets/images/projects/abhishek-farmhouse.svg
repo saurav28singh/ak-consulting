@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Abhishek Farm House — Architectural Concept Placeholder">
+  <defs>
+    <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b162c"/><stop offset="100%" stop-color="#193052"/></linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky3)"/>
+  <g stroke="#2a436e" stroke-width="1" opacity="0.35">
+    <path d="M0 130 H800 M0 260 H800 M0 390 H800"/>
+    <path d="M160 0 V500 M400 0 V500 M640 0 V500"/>
+  </g>
+  <rect x="0" y="385" width="800" height="115" fill="#071022"/>
+  <rect x="130" y="210" width="540" height="175" fill="#172a4c" stroke="#cbd5e1" stroke-width="1.5"/>
+  <polygon points="105,210 400,130 695,210" fill="#11203d" stroke="#e2e8f0" stroke-width="1.6"/>
+  <rect x="200" y="245" width="120" height="140" fill="#233c69" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect x="355" y="245" width="145" height="140" fill="#233c69" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect x="520" y="245" width="95" height="140" fill="#1f345c" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect x="130" y="381" width="540" height="4" fill="#d01313"/>
+  <text x="40" y="46" fill="#94a3b8" font-family="Montserrat,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2.5">FARMHOUSE • ARCHITECTURAL CONCEPT PLACEHOLDER</text>
+  <text x="40" y="74" fill="#ffffff" font-family="Montserrat,Arial,sans-serif" font-size="22" font-weight="700">Abhishek Farm House</text>
+  <text x="760" y="468" text-anchor="end" fill="#64748b" font-family="Montserrat,Arial,sans-serif" font-size="11" letter-spacing="1.5">AK CONSULTING</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="M3M Paragon — Architectural Concept Placeholder">
+  <defs>
+    <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b162c"/><stop offset="100%" stop-color="#172a4f"/></linearGradient>
+    <linearGradient id="glass1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#334d7a" stop-opacity="0.9"/><stop offset="100%" stop-color="#1e355e" stop-opacity="0.85"/></linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky1)"/>
+  <g stroke="#2a436e" stroke-width="1" opacity="0.45">
+    <path d="M0 100 H800 M0 200 H800 M0 300 H800 M0 400 H800"/>
+    <path d="M160 0 V500 M320 0 V500 M480 0 V500 M640 0 V500"/>
+  </g>
+  <rect x="0" y="385" width="800" height="115" fill="#071022"/>
+  <rect x="130" y="135" width="540" height="250" fill="url(#glass1)" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="200" y="105" width="400" height="30" fill="#132342" stroke="#cbd5e1" stroke-width="1.2"/>
+  <path d="M180 135 V385 M260 135 V385 M340 135 V385 M460 135 V385 M540 135 V385 M620 135 V385" stroke="#64748b" stroke-width="1.2"/>
+  <path d="M130 215 H670 M130 295 H670" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="330" y="305" width="140" height="80" fill="#0e1b34" stroke="#d01313" stroke-width="2"/>
+  <rect x="130" y="295" width="540" height="4" fill="#d01313"/>
+  <text x="40" y="46" fill="#94a3b8" font-family="Montserrat,Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2.5">SECTOR 57 • ARCHITECTURAL CONCEPT PLACEHOLDER</text>
+  <text x="40" y="74" fill="#ffffff" font-family="Montserrat,Arial,sans-serif" font-size="22" font-weight="700">M3M Paragon</text>
+  <text x="760" y="468" text-anchor="end" fill="#64748b" font-family="Montserrat,Arial,sans-serif" font-size="11" letter-spacing="1.5">AK CONSULTING</text>
+</svg>

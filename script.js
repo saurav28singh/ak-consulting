@@ -7,7 +7,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initHeader();
   initMobileDrawer();
   initAnimatedCounters();
-  initProjectFilters();
   initTestimonialsCarousel();
   initInteractiveMap();
   initBackToTop();
@@ -194,124 +193,80 @@ function initAnimatedCounters() {
 }
 
 /* ==========================================================================
-   4. FEATURED PROJECTS FILTER & MODAL
+   4. FEATURED PROJECTS DATA & MODAL
    ========================================================================== */
 const projectData = {
-  shadipur: {
-    title: "Shadipur Colony Redevelopment Project",
-    category: "Real Estate & Urban Infrastructure",
-    location: "New Delhi",
-    client: "Urban Development Authority / Govt of NCT Delhi",
-    duration: "24 Months",
-    image: "assets/images/2149661456-1.jpg",
-    description: "A marquee urban transformation project involving comprehensive turnkey engineering, structural framing, and turnkey finishing. Engineered with seismic-resistant RCC frameworks and modern community infrastructure.",
+  m3m_paragon: {
+    title: "M3M Paragon",
+    category: "Commercial Real Estate",
+    location: "Sector 57",
+    scope: "Commercial Consulting & Development",
+    image: "assets/images/projects/m3m-paragon.svg",
+    description: "Contemporary commercial real estate development with modern high-street retail spaces, structured circulation, and architectural storefront design.",
     highlights: [
-      "Multi-tower residential blocks with seismic zone IV compliance",
-      "Integrated rainwater harvesting and modern sewage treatment facility",
-      "Dedicated landscaped green buffers and subterranean parking facilities",
-      "Self-performed civil construction with zero lost-time incidents"
+      "Modern high-street commercial real estate planning and facade execution",
+      "Structured pedestrian plazas and vertical circulation layout",
+      "Integrated commercial MEP systems and utility provision",
+      "Representative architectural placeholder pending verified project photography"
     ]
   },
-  nh727b: {
-    title: "NH-727B Highway Corridor Project",
-    category: "Highways & Expressways",
-    location: "Uttar Pradesh",
-    client: "National Highways Authority of India (NHAI)",
-    duration: "30 Months",
-    image: "assets/images/NH-727B-1.jpg",
-    description: "Four-laning of vital economic arterial route connecting key trading towns in Uttar Pradesh. Features heavy-duty rigid pavements, modern drainage systems, vehicular underpasses, and slope stabilization.",
+  m3m_solitude: {
+    title: "M3M Solitude",
+    category: "Residential Real Estate",
+    location: "Sector 89",
+    scope: "Residential Consulting & Structural Execution",
+    image: "assets/images/projects/m3m-solitude.svg",
+    description: "Modern residential real estate enclave designed for peaceful urban living, functional spatial planning, and enduring structural quality.",
     highlights: [
-      "Full depth asphalt pavement laid using automated laser-guided pavers",
-      "Reinforced concrete box culverts and major over-bridges",
-      "Smart highway management signage and crash barrier installations",
-      "Delivered ahead of schedule with NHAI commendation"
+      "Modern low- and mid-rise residential community planning",
+      "Functional multi-family unit layouts with natural daylighting",
+      "Coordinated civil, plumbing, and electrical infrastructure",
+      "Representative architectural placeholder pending verified project photography"
     ]
   },
-  silos: {
-    title: "Scientific Grain Storage Silos of 50,000 MT",
-    category: "Agro Infrastructure & Silos",
-    location: "Barnala, Punjab",
-    client: "Food Corporation of India (FCI) / PUNGRAIN",
-    duration: "18 Months",
-    image: "assets/images/Sector-Silos.jpeg",
-    description: "Pioneering state-of-the-art galvanized corrugated steel silos engineered for scientific preservation of 50,000 MT wheat grains. Features automated grain intake, temperature monitoring, and rapid rail wagon loading.",
+  abhishek_farmhouse: {
+    title: "Abhishek Farm House",
+    category: "Residential",
+    location: "Farmhouse",
+    scope: "Private Estate Design & Construction",
+    image: "assets/images/projects/abhishek-farmhouse.svg",
+    description: "Private residential farmhouse retreat combining spacious outdoor entertaining decks, custom masonry, and serene landscaped environs.",
     highlights: [
-      "Turnkey civil foundations, mechanical conveying, and automation",
-      "High-speed 300 TPH bulk truck unloading and pneumatic cleaners",
-      "Computerized aeration and temperature sensor telemetry",
-      "Direct dedicated railway siding for bulk national transit"
+      "Custom residential pavilion layout with wide terrace overlooks",
+      "Durable stone masonry, weatherproofing, and glass glazing finishes",
+      "Landscaped perimeter and outdoor utility integration",
+      "Representative architectural placeholder pending verified project photography"
     ]
   },
-  hmel: {
-    title: "Guru Gobind Singh Refinery Civil & Township Works",
-    category: "Oil & Gas Infrastructure",
-    location: "Bathinda, Punjab",
-    client: "HPCL-Mittal Energy Limited (HMEL)",
-    duration: "36 Months",
-    image: "assets/images/WhatsApp-Image-2022-10-18-at-3.41.54-PM.jpeg",
-    description: "Execution of heavy industrial civil engineering foundations, precast concrete structures, and complete modern township accommodation at the mega Guru Gobind Singh Refinery.",
+  prachi_makeover: {
+    title: "Prachi Makeover",
+    category: "Residential / Makeover",
+    location: "House No. 427, Sector 52",
+    scope: "Residential Renovation & Interior Studio Makeover",
+    image: "assets/images/projects/prachi-makeover.svg",
+    description: "Bespoke residential renovation and studio makeover featuring architectural cove lighting, custom millwork, and modern spatial styling.",
     highlights: [
-      "Precision equipment foundations for catalytic cracking units",
-      "High-volume structural concrete casting under stringent quality controls",
-      "Complete township civil infrastructure, arterial roads, and utility networks",
-      "Recognized with Best Contractor Safety Award by HMEL"
+      "Turnkey architectural makeover at House No. 427, Sector 52",
+      "Warm ambient lighting, curved architectural openings, and display joinery",
+      "Tailored floor, wall, and ceiling refurbishment finishes",
+      "Representative architectural placeholder pending verified project photography"
     ]
   },
-  dmrc: {
-    title: "Delhi Metro Staff Quarters & Depot Works",
-    category: "Transit & Railways",
-    location: "Vinod Nagar, Delhi",
-    client: "Delhi Metro Rail Corporation (DMRC)",
-    duration: "22 Months",
-    image: "assets/images/Depot-of-Phase-III.jpg",
-    description: "Turnkey design-and-build of multi-storey modern staff residential accommodation and technical ancillary buildings for Delhi Metro Phase III development at Vinod Nagar.",
+  aipl_joy_street: {
+    title: "AIPL Joy Street",
+    category: "Commercial Real Estate",
+    location: "Sector 66",
+    scope: "Commercial Retail & Fit-Out Advisory",
+    image: "assets/images/projects/aipl-joy-street.svg",
+    description: "Mixed-use commercial real estate destination featuring high-street retail arcades, double-height storefronts, and modern MEP integration.",
     highlights: [
-      "High-rise RCC framed housing blocks with modern passenger lifts",
-      "Turnkey MEP (Mechanical, Electrical, and Plumbing) installations",
-      "Acoustic noise barrier integration adjacent to operational metro viaducts",
-      "Delivered within stringent urban environmental constraints"
-    ]
-  },
-  hotel: {
-    title: "Five Star Luxury Hotel Vrindavan",
-    category: "Hospitality & Commercial",
-    location: "Vrindavan, Uttar Pradesh",
-    client: "AK Consulting Hotels Private Limited",
-    duration: "28 Months",
-    image: "assets/images/Screenshot-2024-08-30-121321-1.png",
-    description: "Premier 5-star hospitality landmark blending classic regional architecture with ultra-luxury modern amenities, grand banquet facilities, wellness pavilions, and landscaped courtyards.",
-    highlights: [
-      "Intricate hand-carved stone facade detailing paired with seismic framing",
-      "Over 150 luxury suites, presidential rooms, and multi-cuisine restaurants",
-      "Sustainable water recycling and energy-efficient climate control systems",
-      "Premier spiritual tourism hospitality destination in North India"
+      "High-street commercial retail and entertainment plaza engineering",
+      "Double-height storefront framing and accessible visitor circulation",
+      "Commercial HVAC, power backup, and safety compliance planning",
+      "Representative architectural placeholder pending verified project photography"
     ]
   }
 };
-
-function initProjectFilters() {
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('.project-card');
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const filter = btn.getAttribute('data-filter');
-
-      projectCards.forEach(card => {
-        const cat = card.getAttribute('data-category');
-        if (filter === 'all' || cat === filter) {
-          card.style.display = 'block';
-          card.style.animation = 'fadeInUp 0.5s ease forwards';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    });
-  });
-}
 
 function openProjectModal(key) {
   const modal = document.getElementById('projectModal');
@@ -331,8 +286,8 @@ function openProjectModal(key) {
         
         <div class="modal-project-meta">
           <p><strong>Location:</strong> ${data.location}</p>
-          <p><strong>Client:</strong> ${data.client}</p>
-          <p><strong>Execution Duration:</strong> ${data.duration}</p>
+          <p><strong>Category:</strong> ${data.category}</p>
+          <p><strong>Scope:</strong> ${data.scope}</p>
         </div>
 
         <h4 class="modal-highlights-title">Project Highlights</h4>
@@ -388,45 +343,54 @@ function closeVideoModal() {
 }
 
 /* ==========================================================================
-   6. INTERACTIVE PAN-INDIA MAP (LEAFLET.JS)
+   6. INTERACTIVE DELHI NCR MAP (LEAFLET.JS)
    ========================================================================== */
-const stateLocations = [
-  { name: "Delhi", lat: 28.7406, lng: 77.2150, info: "Corporate HQ, DMRC Staff Quarters & Urban Housing", tag: "Headquarters" },
-  { name: "Punjab", lat: 31.0296, lng: 75.6038, info: "HMEL Bathinda Refinery, 50,000 MT Silos & Highway Corridors", tag: "Refinery & Silos" },
-  { name: "Haryana", lat: 29.2904, lng: 76.0748, info: "Rohtak-Jind Highway, Dabwali-Chautala Expressway", tag: "Highways" },
-  { name: "Uttar Pradesh", lat: 27.3028, lng: 80.7027, info: "NH-727B, Namami Gange Riverfront Ghats, Vrindavan Luxury Hotel", tag: "Multi-sector" },
-  { name: "Rajasthan", lat: 26.6753, lng: 73.7104, info: "BHEL Suratgarh Power Plant, NFC Kota Civil Complex, Highway Links", tag: "Power & Highways" },
-  { name: "Gujarat", lat: 22.4506, lng: 72.0379, info: "Border Slope Protection, Marine Infra at Koteshwar, Mundra Civil Works", tag: "Border & Marine" },
-  { name: "Madhya Pradesh", lat: 24.3142, lng: 79.4266, info: "Bina Petchem Expansion Projects, Bhopal-Vidisha Highway Corridor", tag: "Petchem & Roads" },
-  { name: "Bihar", lat: 25.9673, lng: 86.0700, info: "NIELIT Permanent Campus at Bihta, Aurangabad Border Corridors", tag: "Institutional" },
-  { name: "Odisha", lat: 20.5431, lng: 84.6897, info: "Bilipada-Gobindpur Highway Project & State Connectivity Infrastructure", tag: "Highways" },
-  { name: "Jammu & Kashmir", lat: 33.6638, lng: 75.1169, info: "Border Security Infrastructure, Command Hospital Udhampur", tag: "Defense & Healthcare" },
-  { name: "Manipur", lat: 24.7208, lng: 93.9229, info: "Frontier Highway Connectivity & Slope Erosion Engineering", tag: "Frontier Infra" },
-  { name: "Goa", lat: 15.3743, lng: 74.0984, info: "ONGC Convention Center & Specialized Coastal Structures", tag: "Commercial" }
+const delhiNcrLocations = [
+  { name: "Delhi", lat: 28.6139, lng: 77.2090, info: "Headquarters" },
+  { name: "Gurugram, Haryana", lat: 28.4595, lng: 77.0266, info: "Corporate & Commercial Projects" },
+  { name: "Noida, Uttar Pradesh", lat: 28.5355, lng: 77.3910, info: "Real Estate & Infrastructure" },
+  { name: "Greater Noida, Uttar Pradesh", lat: 28.4744, lng: 77.5040, info: "Residential & Commercial Projects" },
+  { name: "Faridabad, Haryana", lat: 28.4089, lng: 77.3178, info: "Construction & Development" },
+  { name: "Ghaziabad, Uttar Pradesh", lat: 28.6692, lng: 77.4538, info: "Residential & Commercial Projects" }
 ];
 
 let mapInstance = null;
 let markersMap = {};
+let locationChipsMap = {};
+
+function highlightLocationCard(locationName) {
+  Object.entries(locationChipsMap).forEach(([name, chip]) => {
+    const isMatch = name === locationName;
+    chip.classList.toggle('active', isMatch);
+    chip.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+  });
+}
 
 function initInteractiveMap() {
   const mapElement = document.getElementById('vrcMap');
   const statesGrid = document.getElementById('statesGrid');
+  const resetBtn = document.getElementById('resetNcrMapBtn');
   if (!mapElement || typeof L === 'undefined') return;
 
-  // Initialize Leaflet Map centered over India
+  if (statesGrid) statesGrid.innerHTML = '';
+  markersMap = {};
+  locationChipsMap = {};
+
+  // Initialize Leaflet Map focused on Delhi NCR
   mapInstance = L.map('vrcMap', {
     scrollWheelZoom: false,
-    zoomControl: true
-  }).setView([23.5937, 78.9629], 5);
+    zoomControl: true,
+    zoomSnap: 0.25
+  }).setView([28.535, 77.265], 10);
 
-  // OpenStreetMap Tile Layer (Clean, reliable, no API key required)
+  // OpenStreetMap Tile Layer
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
     maxZoom: 18
   }).addTo(mapInstance);
 
-  // Custom Pin Icon
-  const createCustomIcon = (name) => {
+  // Custom Red Location Pin Icon
+  const createCustomIcon = () => {
     return L.divIcon({
       className: 'custom-map-marker',
       html: `
@@ -440,16 +404,19 @@ function initInteractiveMap() {
     });
   };
 
-  // Add markers and build state cards list
-  stateLocations.forEach((loc, index) => {
+  const boundsPoints = [];
+
+  // Add Delhi NCR markers and build right-side location cards
+  delhiNcrLocations.forEach((loc, index) => {
+    boundsPoints.push([loc.lat, loc.lng]);
+
     const marker = L.marker([loc.lat, loc.lng], {
-      icon: createCustomIcon(loc.name)
+      icon: createCustomIcon()
     }).addTo(mapInstance);
 
     const popupContent = `
       <div class="map-popup-card">
         <h4 class="map-popup-title">${loc.name}</h4>
-        <span style="display:inline-block; font-size:0.75rem; color:#d01313; font-weight:600; margin-bottom:0.4rem;">${loc.tag}</span>
         <p class="map-popup-text">${loc.info}</p>
       </div>
     `;
@@ -457,51 +424,67 @@ function initInteractiveMap() {
     marker.bindPopup(popupContent);
     markersMap[loc.name] = marker;
 
-    // Build right side state chips
+    // Highlight corresponding location card when clicking a map marker
+    marker.on('click', () => {
+      highlightLocationCard(loc.name);
+      mapInstance.flyTo([loc.lat, loc.lng], 12, {
+        duration: 0.9
+      });
+    });
+
     if (statesGrid) {
-      const chip = document.createElement('div');
-      chip.className = `state-chip ${index === 0 ? 'active' : ''}`;
+      const isDefault = index === 0;
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = `state-chip ${isDefault ? 'active' : ''}`;
+      chip.setAttribute('aria-pressed', isDefault ? 'true' : 'false');
+      chip.dataset.location = loc.name;
       chip.innerHTML = `
-        <div>
+        <div class="state-chip-content">
           <span class="state-chip-name">${loc.name}</span>
-          <span style="display:block; font-size:0.725rem; color:#64748b;">${loc.tag}</span>
+          <span class="state-chip-desc">${loc.info}</span>
         </div>
-        <i class="fa-solid fa-arrow-right state-chip-icon"></i>
+        <i class="fa-solid fa-location-dot state-chip-icon" aria-hidden="true"></i>
       `;
 
       chip.addEventListener('click', () => {
-        document.querySelectorAll('.state-chip').forEach(c => c.classList.remove('active'));
-        chip.classList.add('active');
-
-        mapInstance.flyTo([loc.lat, loc.lng], 7, {
-          duration: 1.2
+        highlightLocationCard(loc.name);
+        mapInstance.flyTo([loc.lat, loc.lng], 12, {
+          duration: 1.0
         });
         marker.openPopup();
       });
 
+      locationChipsMap[loc.name] = chip;
       statesGrid.appendChild(chip);
     }
   });
 
-  // Nationwide Infrastructure Connection Network Arcs (radiating from Delhi HQ)
-  const hqLoc = stateLocations.find(l => l.name === 'Delhi');
-  if (hqLoc) {
-    stateLocations.forEach(loc => {
-      if (loc.name === 'Delhi') return;
-      // Slight arc curvature
-      const midLat = (hqLoc.lat + loc.lat) / 2 + (loc.lng - hqLoc.lng) * 0.1;
-      const midLng = (hqLoc.lng + loc.lng) / 2 - (loc.lat - hqLoc.lat) * 0.1;
-      const arcPoints = [
-        [hqLoc.lat, hqLoc.lng],
-        [midLat, midLng],
-        [loc.lat, loc.lng]
-      ];
-      L.polyline(arcPoints, {
-        color: '#d01313',
-        weight: 1.5,
-        opacity: 0.5,
-        dashArray: '6, 8'
-      }).addTo(mapInstance);
+  const ncrBounds = L.latLngBounds(boundsPoints);
+  const fitOptions = {
+    paddingTopLeft: [36, 36],
+    paddingBottomRight: [36, 72],
+    maxZoom: 10.75
+  };
+  mapInstance.fitBounds(ncrBounds, fitOptions);
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (!mapInstance) return;
+      mapInstance.invalidateSize();
+      if (!mapInstance._popup || !mapInstance._popup.isOpen()) {
+        mapInstance.fitBounds(ncrBounds, fitOptions);
+      }
+    }, 200);
+  });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      mapInstance.closePopup();
+      mapInstance.flyToBounds(ncrBounds, { ...fitOptions, duration: 0.9 });
+      highlightLocationCard(delhiNcrLocations[0].name);
     });
   }
 }
@@ -2058,7 +2041,7 @@ function init3DProjectCards() {
    ========================================================================== */
 function initScrollReveals() {
   const revealElements = document.querySelectorAll(
-    '.reveal-on-scroll, .subsidiary-card, .pillar-card, .stat-card, .sust-item'
+    '.reveal-on-scroll, .subsidiary-card, .pillar-card, .sust-item'
   );
 
   if (revealElements.length === 0 || typeof IntersectionObserver === 'undefined') return;
@@ -2083,9 +2066,8 @@ function initScrollReveals() {
   });
 }
 
-
 /* ==========================================================================
-   14. SECTORS SECTION — 3D CRANE INSTALLING ARCHITECTURAL SECTOR CARDS
+   14. SECTORS SECTION — 3D CRANE INSTALLING ARCHITECTURAL EXPERTISE CARDS
    ========================================================================== */
 function initSectorsCraneAssembly() {
   const section = document.getElementById('sectors');
@@ -2096,7 +2078,7 @@ function initSectorsCraneAssembly() {
 
   if (!section || !grid || cards.length === 0) return;
 
-  // Force eager decode of sector photography so 3D slabs match card imagery
+  // Ensure card photography loads eagerly so lifted 3D slabs match card imagery
   cards.forEach(c => {
     const img = c.querySelector('.sector-media img');
     if (img) img.loading = 'eager';
@@ -2112,7 +2094,7 @@ function initSectorsCraneAssembly() {
     }
   }
 
-  // Graceful fallback only if reduced-motion or WebGL unavailable
+  // Graceful fallback if reduced-motion or WebGL unavailable
   if (prefersReduced || !hasWebGL() || typeof THREE === 'undefined' || !canvas) {
     cards.forEach(c => c.classList.remove('crane-pending'));
     if (bgCanvas) bgCanvas.style.display = 'none';
@@ -2120,14 +2102,14 @@ function initSectorsCraneAssembly() {
     return;
   }
 
-  // Place cards in crisp footprint waiting state with zero layout shift
+  // Place cards in blueprint footprint waiting state with zero layout shift
   cards.forEach(c => c.classList.add('crane-pending'));
 
   let width = section.clientWidth || window.innerWidth;
   let height = section.clientHeight || 900;
   let isMobile = width <= 768;
 
-  // 1. Synchronized Dual Scenes & Shared Camera (1 world unit at z = 0 == 1 CSS pixel!)
+  // 1. Synchronized Dual Scenes & Shared Camera (1 world unit at z = 0 == 1 CSS pixel)
   const bgScene = new THREE.Scene(); // z-index: 2 -> Tall vertical mast & concrete foundation behind cards
   const scene = new THREE.Scene();   // z-index: 6 -> Massive upper turret, jib, trolley, cables, hook & lifted box
   const fov = 34;
@@ -2227,7 +2209,7 @@ function initSectorsCraneAssembly() {
   });
   const amberMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
 
-  // Soft Radial Drop Shadow Texture for Suspended Cards & Pickup Pad
+  // Soft Radial Drop Shadow Texture for Suspended Cards
   function createDropShadowTexture() {
     const c = document.createElement('canvas');
     c.width = 256;
@@ -2253,13 +2235,13 @@ function initSectorsCraneAssembly() {
   shadowPlane.visible = false;
   scene.add(shadowPlane);
 
-  // 4. Massive Permanent Yellow Tower Crane (Monumental Full-Section Mast + Upper Working Jib)
+  // 4. Massive Permanent Yellow Tower Crane (Full-Section Mast + Horizontal Working Jib)
   const mastRoot = new THREE.Group(); // Rendered in bgScene behind cards
   const mastGroup = new THREE.Group();
   mastRoot.add(mastGroup);
   bgScene.add(mastRoot);
 
-  const craneRoot = new THREE.Group(); // Rendered in scene above grid & sky bay
+  const craneRoot = new THREE.Group(); // Rendered in foreground scene above corridor & cards
   scene.add(craneRoot);
 
   let craneBaseX = 460;
@@ -2297,7 +2279,7 @@ function initSectorsCraneAssembly() {
       mastGroup.add(diagB);
     }
 
-    // Heavy Reinforced Concrete Pier Foundation & Cross Outriggers at Section Base
+    // Heavy Reinforced Concrete Pier Foundation at Section Base
     const basePlinth = new THREE.Mesh(new THREE.BoxGeometry(72, 20, 72), brushedEdgeMat);
     basePlinth.position.y = -mastH - 10;
     const baseFooting = new THREE.Mesh(new THREE.BoxGeometry(108, 12, 108), concreteBallastMat);
@@ -2307,19 +2289,19 @@ function initSectorsCraneAssembly() {
     mastGroup.add(basePlinth, baseFooting, mastShoe);
   }
 
-  // Upper Climbing Collar Ring (visible cleanly right below turret in FgScene)
+  // Upper Climbing Collar Ring below Slewing Turret
   const collarTop = new THREE.Mesh(new THREE.BoxGeometry(44, 18, 44), darkSteelMat);
   collarTop.position.y = -11;
   const yellowThroat = new THREE.Mesh(new THREE.BoxGeometry(38, 30, 38), craneYellowMat);
   yellowThroat.position.y = -28;
   craneRoot.add(collarTop, yellowThroat);
 
-  // Massive Slewing Turret, Operator Cabin, Counterweights & Lattice Jib Pivot
+  // Slewing Turret, Operator Cabin, Counterweights & Horizontal Lattice Jib Pivot
   const boomPivot = new THREE.Group();
   const slewingRing = new THREE.Mesh(new THREE.CylinderGeometry(20, 22, 12, 24), darkSteelMat);
   boomPivot.add(slewingRing);
 
-  // Detailed Industrial Operator Cabin + Walkway Rail + Catwalk
+  // Industrial Operator Cabin
   const cabBody = new THREE.Mesh(new THREE.BoxGeometry(30, 30, 24), cabGlassMat);
   cabBody.position.set(-18, 18, 22);
   const cabRoof = new THREE.Mesh(new THREE.BoxGeometry(33, 5, 27), craneYellowMat);
@@ -2330,14 +2312,14 @@ function initSectorsCraneAssembly() {
   cabDoorTrim.position.set(-18, 30, 22);
   boomPivot.add(cabBody, cabRoof, cabFloor, cabDoorTrim);
 
-  // Tall Red & Yellow Lattice Apex A-Frame Spire
+  // Red & Yellow Lattice Apex A-Frame Spire
   const apexSpire = new THREE.Mesh(new THREE.ConeGeometry(19, 68, 4), akRedMat);
   apexSpire.position.set(0, 40, 0);
   const apexBase = new THREE.Mesh(new THREE.BoxGeometry(30, 10, 30), craneYellowMat);
   apexBase.position.set(0, 8, 0);
   boomPivot.add(apexBase, apexSpire);
 
-  // Long Counter-Jib + Heavy Concrete Ballast Counterweight Blocks (+X rear side)
+  // Counter-Jib + Concrete Ballast Counterweight Blocks (+X rear side)
   const counterLen = 155;
   const counterJib = new THREE.Mesh(new THREE.BoxGeometry(counterLen, 10, 22), craneYellowMat);
   counterJib.position.set(counterLen / 2, 12, 0);
@@ -2352,7 +2334,7 @@ function initSectorsCraneAssembly() {
     boomPivot.add(cw, cwBand);
   }
 
-  // Dynamic Sweeping Horizontal Lattice Main Jib (-X front span)
+  // Horizontal Lattice Main Jib (-X front span across section)
   const workingBoomGroup = new THREE.Group();
   let currentBoomLen = 1080;
 
@@ -2381,12 +2363,10 @@ function initSectorsCraneAssembly() {
       workingBoomGroup.add(strutF, strutB);
     }
 
-    // Jib Tip Head Sheave Block & AK Red End Cap
     const tipCap = new THREE.Mesh(new THREE.BoxGeometry(16, 22, 24), akRedMat);
     tipCap.position.set(-len, 15, 0);
     workingBoomGroup.add(tipCap);
 
-    // Steel Forestay & Backstay Tension Cables from Apex Spire
     const stayMat = new THREE.LineBasicMaterial({ color: 0x334155 });
     [0.52, 0.85].forEach(frac => {
       const fStay = new THREE.Line(
@@ -2410,7 +2390,7 @@ function initSectorsCraneAssembly() {
   buildBoomGeometry(currentBoomLen);
   boomPivot.add(workingBoomGroup);
 
-  // Heavy Red Traveling Trolley with Dual Bogie Wheels
+  // Red Traveling Trolley with Bogie Wheels
   const trolleyGroup = new THREE.Group();
   trolleyGroup.position.set(-220, 4, 0);
   const trolleyBody = new THREE.Mesh(new THREE.BoxGeometry(36, 12, 28), akRedMat);
@@ -2430,7 +2410,7 @@ function initSectorsCraneAssembly() {
   cableR.position.set(6, -20, 0);
   trolleyGroup.add(cableL, cableR);
 
-  // Forged Yellow-and-Black Sheave Hook Block
+  // Yellow & Red Forged Sheave Hook Block
   const hookBlockGroup = new THREE.Group();
   const sheaveBox = new THREE.Mesh(new THREE.BoxGeometry(22, 18, 12), craneYellowMat);
   const sheaveTrim = new THREE.Mesh(new THREE.BoxGeometry(23, 4.5, 13), darkSteelMat);
@@ -2443,7 +2423,7 @@ function initSectorsCraneAssembly() {
   hookBlockGroup.add(sheaveBox, sheaveTrim, hookStem, hookCurve);
   trolleyGroup.add(hookBlockGroup);
 
-  // 2 Angled Steel Rigging Bridle Slings connecting Hook -> Card Top Shackles
+  // Angled Steel Rigging Bridle Slings connecting Hook -> Card Top Shackles
   const slingsGroup = new THREE.Group();
   const slingLines = [];
   for (let s = 0; s < 2; s++) {
@@ -2465,7 +2445,7 @@ function initSectorsCraneAssembly() {
   boomPivot.add(trolleyGroup);
   craneRoot.add(boomPivot);
 
-  // 5. Build High-DPI Architectural Portfolio 3D Block Textures & Mesh Builder
+  // 5. High-DPI Architectural Portfolio 3D Card Texture & Extruded Block Builder
   function createSectorSlabTexture(cardEl, cardW, cardH) {
     const scale = 2;
     const cw = Math.max(256, Math.round(cardW * scale));
@@ -2475,16 +2455,13 @@ function initSectorsCraneAssembly() {
     c.height = ch;
     const ctx = c.getContext('2d');
 
-    // Clean warm-white portfolio card ground
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, cw, ch);
 
-    // Subtle hairline architectural border
     ctx.strokeStyle = '#e5e4de';
     ctx.lineWidth = 3;
     ctx.strokeRect(1.5, 1.5, cw - 3, ch - 3);
 
-    // Top 16:10 photographic banner (cover crop)
     const mediaH = Math.round(cw * (10 / 16));
     const imgEl = cardEl.querySelector('.sector-media img');
     ctx.fillStyle = '#0f172a';
@@ -2508,7 +2485,6 @@ function initSectorsCraneAssembly() {
       } catch (e) {}
     }
 
-    // Bottom vignette + index badge
     const scrim = ctx.createLinearGradient(0, mediaH * 0.45, 0, mediaH);
     scrim.addColorStop(0, 'rgba(11, 22, 44, 0)');
     scrim.addColorStop(1, 'rgba(11, 22, 44, 0.52)');
@@ -2532,12 +2508,10 @@ function initSectorsCraneAssembly() {
     }
 
     const padX = 20 * scale;
-    const isCompact = cardEl.classList.contains('sector-compact');
-    const titleSize = (isCompact ? 16 : 18) * scale;
-    const bodySize = (isCompact ? 12.2 : 13) * scale;
-    let curY = mediaH + (isCompact ? 16 : 20) * scale;
+    const titleSize = 18 * scale;
+    const bodySize = 13 * scale;
+    let curY = mediaH + 20 * scale;
 
-    // Sector Title
     const titleText = (cardEl.querySelector('.sector-title')?.textContent || '').trim();
     ctx.fillStyle = '#0b162c';
     ctx.font = `700 ${titleSize}px Montserrat, Poppins, sans-serif`;
@@ -2545,7 +2519,6 @@ function initSectorsCraneAssembly() {
     ctx.fillText(titleText, padX, curY);
     curY += titleSize + 9 * scale;
 
-    // Wrapped Sector Description
     const descText = (cardEl.querySelector('.sector-text')?.textContent || '').trim();
     ctx.fillStyle = '#526072';
     ctx.font = `400 ${bodySize}px Poppins, sans-serif`;
@@ -2564,7 +2537,6 @@ function initSectorsCraneAssembly() {
     }
     if (line.trim()) ctx.fillText(line.trim(), padX, curY);
 
-    // Subtle footer indicator
     ctx.fillStyle = '#0b162c';
     ctx.font = `600 ${10.5 * scale}px Montserrat, sans-serif`;
     ctx.fillText('EXPLORE DOMAIN', padX, ch - 24 * scale);
@@ -2578,10 +2550,9 @@ function initSectorsCraneAssembly() {
     const group = new THREE.Group();
     const depth = 26;
 
-    // Extruded chamfered light-concrete slab
     const hw = cardW / 2;
     const hh = cardH / 2;
-    const r = 10;
+    const r = 8;
     const shape = new THREE.Shape();
     shape.moveTo(-hw + r, -hh);
     shape.lineTo(hw - r, -hh);
@@ -2605,12 +2576,10 @@ function initSectorsCraneAssembly() {
     const bodyMesh = new THREE.Mesh(geom, concreteLightMat);
     group.add(bodyMesh);
 
-    // Metallic Side Reinforcement Collar
     const edgeStrip = new THREE.Mesh(new THREE.BoxGeometry(cardW + 4, 5, depth + 6), brushedEdgeMat);
     edgeStrip.position.y = -hh;
     group.add(edgeStrip);
 
-    // Crisp Front Facade Plane (Normalized UVs, calibrated unwashed tone)
     const faceTex = createSectorSlabTexture(cardEl, cardW, cardH);
     if (THREE.SRGBColorSpace) faceTex.colorSpace = THREE.SRGBColorSpace;
     const faceMesh = new THREE.Mesh(
@@ -2620,7 +2589,6 @@ function initSectorsCraneAssembly() {
     faceMesh.position.z = depth / 2 + 4.5;
     group.add(faceMesh);
 
-    // Lifting Shackle Lugs on Top Edge
     [-hw * 0.42, hw * 0.42].forEach(lx => {
       const shackle = new THREE.Mesh(new THREE.TorusGeometry(5.5, 1.8, 6, 12), darkSteelMat);
       shackle.position.set(lx, hh + 6, 0);
@@ -2646,7 +2614,7 @@ function initSectorsCraneAssembly() {
   let currentCableLen = 36;
 
   function getPerCardDuration() {
-    return isMobile ? 0.95 : 1.55; // Slow, smooth, deliberate 7-step crane lift for every card
+    return isMobile ? 0.95 : 1.45;
   }
 
   function measureTargets() {
@@ -2664,7 +2632,7 @@ function initSectorsCraneAssembly() {
 
     const secRect = section.getBoundingClientRect();
     const gridRect = grid.getBoundingClientRect();
-    const gridTopOffset = Math.max(115, gridRect.top - secRect.top);
+    const gridTopOffset = Math.max(120, gridRect.top - secRect.top);
     let maxReach = isPhone ? (width * 0.68) : (isMobile ? 540 : 720);
 
     targets = cards.map(card => {
@@ -2676,14 +2644,14 @@ function initSectorsCraneAssembly() {
       return { card, wx, wy, w: r.width, h: r.height };
     });
 
-    // Anchor crane tower right of header sky bay, keeping counterweights strictly inside viewport
+    // Anchor crane tower neatly on the right side of the sky corridor, keeping counterweights inside viewport
     const gridRightWorld = (gridRect.right - secRect.left) - width / 2;
     craneBaseX = isPhone
       ? width * 0.25
       : (isMobile ? Math.min(width * 0.32, gridRightWorld - 55) : Math.min(width * 0.365, gridRightWorld - 95));
 
-    // Park horizontal jib cleanly inside dedicated sky runway strictly between header border & Row 1
-    craneBaseY = (height / 2) - gridTopOffset + (isPhone ? 36 : 38);
+    // Park horizontal jib cleanly in the dedicated corridor strictly below .sectors-header & above Row 1
+    craneBaseY = (height / 2) - gridTopOffset + (isPhone ? 34 : 44);
 
     if (isPhone) {
       maxReach = craneBaseX + width * 0.41;
@@ -2700,7 +2668,6 @@ function initSectorsCraneAssembly() {
       buildBoomGeometry(currentBoomLen);
     }
 
-    // Build tall grounded vertical mast stretching down to section bottom plinth
     const desiredMastH = Math.max(360, Math.round((height / 2 + craneBaseY - 26) / scaleFactor));
     if (Math.abs(desiredMastH - currentMastH) > 45 || mastGroup.children.length === 0) {
       currentMastH = desiredMastH;
@@ -2747,7 +2714,7 @@ function initSectorsCraneAssembly() {
     }
   }
 
-  // Render standing resting crane immediately upon page load so it is ALWAYS present!
+  // Render standing crane immediately so it is ALWAYS present
   updateRigGeometry(0.08, currentBoomLen * 0.36, 36, 220, false);
   if (bgRenderer) bgRenderer.render(bgScene, camera);
   renderer.render(scene, camera);
@@ -2758,7 +2725,7 @@ function initSectorsCraneAssembly() {
       activeMesh = null;
     }
     if (idx >= targets.length) {
-      // IMPORTANT: Never hide or remove the crane! Transition smoothly into permanent site standing pose.
+      // Never hide or remove the crane — keep standing heroically above the 5 placed cards!
       isAnimating = false;
       hasCompleted = true;
       shadowPlane.visible = false;
@@ -2772,7 +2739,7 @@ function initSectorsCraneAssembly() {
   }
 
   function startAssemblySequence() {
-    if (hasCompleted) return; // Preserve installed state permanently
+    if (hasCompleted) return;
     measureTargets();
     isAnimating = true;
     cards.forEach(c => {
@@ -2805,7 +2772,6 @@ function initSectorsCraneAssembly() {
     }
   });
 
-  // Trigger ONCE when user scrolls to Areas of Expertise; resume permanent crane rendering when returning
   let triggeredOnce = false;
   let rafPending = false;
   function scheduleNextFrame() {
@@ -2831,8 +2797,6 @@ function initSectorsCraneAssembly() {
   observer.observe(section);
 
   function renderFrame() {
-    // Keep advancing installation even if user scrolls briefly near top/bottom of #sectors,
-    // and keep permanent idle crane alive whenever #sectors is visible after completion.
     if (!isVisible && !isAnimating) return;
 
     const nowSec = performance.now() / 1000;
@@ -2843,7 +2807,6 @@ function initSectorsCraneAssembly() {
       const elapsed = nowSec - cardStartTime;
       const p = Math.min(1, elapsed / perCardDuration);
 
-      // Right-side foreground material pickup pad kept comfortably in view for active row
       const stageX = craneBaseX - (isMobile ? width * 0.16 : Math.min(180, width * 0.15));
       const stageY = Math.min(craneBaseY - (isMobile ? 160 : 195), tgt.wy + 14);
       const stageZ = 64;
@@ -2859,7 +2822,6 @@ function initSectorsCraneAssembly() {
       let showWaitingOrCarriedBox = true;
 
       if (p < 0.16) {
-        // STEP 1: Next waiting box settles onto pickup pad; empty trolley rolls smoothly along jib toward it
         const sp = easeOutCubic(p / 0.16);
         cardX = stageX + 36 * (1 - sp);
         cardY = stageY;
@@ -2869,7 +2831,6 @@ function initSectorsCraneAssembly() {
         aimZ = stageZ;
         hookAttached = false;
       } else if (p < 0.30) {
-        // STEP 2: Cable pays out slowly and hook lowers onto the box's top shackle lugs
         const dp = easeInOutCubic((p - 0.16) / 0.14);
         cardX = stageX;
         cardY = stageY;
@@ -2879,7 +2840,6 @@ function initSectorsCraneAssembly() {
         aimZ = stageZ;
         hookAttached = dp > 0.85;
       } else if (p < 0.44) {
-        // STEP 3: Cable retracts upward, hoisting the box off the pad with realistic heavy pendulum swing
         const hp = easeInOutCubic((p - 0.30) / 0.14);
         cardX = stageX;
         cardY = stageY + 30 * hp;
@@ -2890,7 +2850,6 @@ function initSectorsCraneAssembly() {
         swingAngle = Math.sin(hp * Math.PI) * 0.048;
         hookAttached = true;
       } else if (p < 0.72) {
-        // STEP 4: Trolley traverses smoothly along horizontal jib carrying suspended box to exact grid column
         const tp = easeInOutCubic((p - 0.44) / 0.28);
         cardX = stageX + (tgt.wx - stageX) * tp;
         cardY = (stageY + 30) + ((tgt.wy + 30) - (stageY + 30)) * tp;
@@ -2901,7 +2860,6 @@ function initSectorsCraneAssembly() {
         swingAngle = Math.sin(tp * Math.PI * 2.1) * 0.042 * (1 - tp * 0.4);
         hookAttached = true;
       } else if (p < 0.90) {
-        // STEP 5: Slow precision lowering straight down into destination blueprint slot, damping swing to 0
         const lp = easeInOutCubic((p - 0.72) / 0.18);
         cardX = tgt.wx;
         cardY = (tgt.wy + 30) - 30 * lp;
@@ -2912,7 +2870,6 @@ function initSectorsCraneAssembly() {
         swingAngle = Math.sin(lp * Math.PI * 1.5) * 0.014 * (1 - lp);
         hookAttached = true;
       } else if (p < 0.96) {
-        // STEP 6: Seamless box settle in exact grid slot, contact shadow merges & hook unlatches
         const rp = (p - 0.90) / 0.06;
         cardX = tgt.wx;
         cardY = tgt.wy;
@@ -2927,7 +2884,6 @@ function initSectorsCraneAssembly() {
           tgt.card.classList.add('crane-installed');
         }
       } else {
-        // STEP 7: Hook retracts upward clear above cards ready to return for next waiting box
         const up = easeOutCubic((p - 0.96) / 0.04);
         aimX = tgt.wx;
         aimY = tgt.wy + (tgt.h / 2) + 36 + 65 * up;
@@ -2952,7 +2908,6 @@ function initSectorsCraneAssembly() {
         shadowPlane.visible = false;
       }
 
-      // Synchronize boom slew (kept cleanly inside clear sky runway), trolley radius & cable length
       const dx = aimX - craneBaseX;
       const dz = aimZ - craneBaseZ;
       const targetYaw = Math.max(-0.14, Math.min(0.16, Math.atan2(dz, -dx)));
@@ -2976,8 +2931,7 @@ function initSectorsCraneAssembly() {
         startCardLift(activeIndex + 1, nowSec);
       }
     } else if (hasCompleted) {
-      // PERMANENT STANDING CONSTRUCTION SITE STATE (NEVER disappears!)
-      // Crane rests prominently in open upper-right sky bay with slow living breeze micro-sway
+      // Permanent Standing Crane above the 5 Expertise Cards (NEVER disappears)
       const parkYaw = 0.08 + Math.sin(nowSec * 0.38) * 0.025;
       const parkR = currentBoomLen * 0.36 + Math.sin(nowSec * 0.28) * 6;
       const parkCable = 34 + Math.sin(nowSec * 0.9) * 1.5;
@@ -2987,7 +2941,6 @@ function initSectorsCraneAssembly() {
       updateRigGeometry(currentYaw, currentTrolleyR, currentCableLen, 220, false);
     }
 
-    // Gentle Desktop Camera Parallax (keeps z=0 grid coordinates locked cleanly)
     const desiredCamX = isMobile ? 0 : mouseX * 10;
     const desiredCamY = isMobile ? 0 : mouseY * 7;
     camera.position.x += (desiredCamX - camera.position.x) * 0.05;
