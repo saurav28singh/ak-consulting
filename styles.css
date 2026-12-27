@@ -1509,9 +1509,10 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .main-visual {
-  height: clamp(250px, 46vw, 480px);
+  height: clamp(275px, 68vw, 480px);
   position: relative;
   overflow: hidden;
+  background-position: center 18%;
 }
 
 .float-visual {
@@ -1527,11 +1528,11 @@ h1, h2, h3, h4, h5, h6 {
 
 .visual-badge {
   position: absolute;
-  top: 2rem;
-  left: 2rem;
+  top: 1.15rem;
+  left: 1.15rem;
   background: rgba(11, 22, 44, 0.9);
   backdrop-filter: blur(8px);
-  padding: 1.25rem 1.5rem;
+  padding: 0.9rem 1.2rem;
   border-radius: var(--radius-md);
   border-left: 4px solid var(--primary);
   color: #ffffff;
@@ -2755,7 +2756,7 @@ h1, h2, h3, h4, h5, h6 {
   position: absolute;
   inset: 0;
   background-size: cover;
-  background-position: center;
+  background-position: center 20%;
   opacity: 0.15;
 }
 
@@ -3614,6 +3615,21 @@ label {
   }
   .sectors-section {
     padding: 3.75rem 0 4.25rem;
+  }
+  .visual-badge {
+    top: 0.7rem;
+    left: 0.7rem;
+    padding: 0.45rem 0.75rem;
+  }
+  .badge-num {
+    font-size: 1.35rem;
+  }
+  .badge-text {
+    font-size: 0.7rem;
+  }
+  .float-visual {
+    width: clamp(120px, 34vw, 200px);
+    height: clamp(86px, 24vw, 145px);
   }
 }
 

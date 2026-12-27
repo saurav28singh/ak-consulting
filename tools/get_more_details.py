@@ -4,7 +4,7 @@ with open('vrc_raw.html', 'r', encoding='utf-8') as f:
     html = f.read()
 
 # Let's inspect Section 4 in detail
-for title in ["Decades of Proven Excellence", "Expertise Across 100+ Projects", "Specialization in Highways", "Pioneers in Silos Development", "Financial and Resource Strength"]:
+for title in ["Decades of Proven Excellence", "Expertise Across 8+ Projects", "Specialization in Highways", "Pioneers in Silos Development", "Financial and Resource Strength"]:
     pos = html.find(title)
     if pos != -1:
         snippet = html[pos-100:pos+1200]
